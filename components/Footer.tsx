@@ -1,82 +1,101 @@
-import { FOOTER_CONTACT_INFO, FOOTER_LINKS, SOCIALS } from '@/constants'
-import Image from 'next/image'
-import Link from 'next/link'
-import React from 'react'
+import Link from "next/link";
+import Image from "next/image";
 
 const Footer = () => {
   return (
-    <footer className="flexCenter mb-24">
-      <div className="padding-container max-container flex w-full flex-col gap-14">
-        <div className="flex flex-col items-start justify-center gap-[10%] md:flex-row">
-          <Link href="/" className="mb-10">
-            <Image src="hilink-logo.svg" alt="logo" width={74} height={29}/>
-          </Link>
+    <footer className="flexCenter mb-12">
+      <div className="padding-container max-container flex w-full flex-col gap-10">
+        <div className="flex flex-col gap-10 md:flex-row md:justify-between">
+          {/* Brand */}
+          <div className="flex flex-col gap-3">
+            <Link href="/" className="flex items-center gap-3">
+              {/* ✅ Logo circle like Hero */}
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F3E6D4]">
+                <span className="bold-20 text-[#6B4F3A]">M</span>
+              </div>
 
-          <div className='flex flex-wrap gap-10 sm:justify-between md:flex-1'>
-            {FOOTER_LINKS.map((columns) => (
-              <FooterColumn title={columns.title}>
-                <ul className="regular-14 flex flex-col gap-4 text-gray-30">
-                  {columns.links.map((link) => (
-                    <Link href="/" key={link}>
-                      {link}
-                    </Link>
-                  ))}
-                </ul>
-              </FooterColumn>
-            ))}
+              <span className="bold-18 text-[#3B2A1D]">MindCare</span>
+            </Link>
 
-            <div className="flex flex-col gap-5">
-              <FooterColumn title={FOOTER_CONTACT_INFO.title}>
-                {FOOTER_CONTACT_INFO.links.map((link) => (
-                  <Link
-                    href="/"
-                    key={link.label}
-                    className="flex gap-4 md:flex-col lg:flex-row"
-                  >
-                    <p className="whitespace-nowrap">
-                      {link.label}:
-                    </p>
-                    <p className="medium-14 whitespace-nowrap text-blue-70">
-                      {link.value}
-                    </p>
-                  </Link>
-                ))}
-              </FooterColumn>
+            <p className="regular-14 text-[#6B4F3A] max-w-sm">
+              MindCare helps individuals feel supported through therapy that is
+              calm, structured, and client-first. Book your session with
+              confidence.
+            </p>
+          </div>
+
+          {/* Links */}
+          <div className="flex flex-wrap gap-10">
+            <div className="flex flex-col gap-4">
+              <h4 className="bold-18 text-[#3B2A1D]">Pages</h4>
+              <Link href="/" className="regular-14 text-[#6B4F3A] hover:underline">
+                Home
+              </Link>
+              <Link
+                href="/services"
+                className="regular-14 text-[#6B4F3A] hover:underline"
+              >
+                Services
+              </Link>
+              <Link
+                href="/contact"
+                className="regular-14 text-[#6B4F3A] hover:underline"
+              >
+                Contact
+              </Link>
+              <Link href="/book" className="regular-14 text-[#6B4F3A] hover:underline">
+                Book Appointment
+              </Link>
             </div>
 
-            <div className="flex flex-col gap-5">
-              <FooterColumn title={SOCIALS.title}>
-                <ul className="regular-14 flex gap-4 text-gray-30">
-                  {SOCIALS.links.map((link) => (
-                    <Link href="/" key={link}>
-                      <Image src={link} alt="logo" width={24} height={24} />
-                    </Link>
-                  ))}
-                </ul>
-              </FooterColumn>
+            {/* Contact */}
+            <div className="flex flex-col gap-4">
+              <h4 className="bold-18 text-[#3B2A1D]">Contact</h4>
+              <p className="regular-14 text-[#6B4F3A]">hello@mindcare.com</p>
+              <p className="regular-14 text-[#6B4F3A]">+91 90000 00000</p>
+              <p className="regular-14 text-[#6B4F3A]">Bangalore, India</p>
+            </div>
+
+            {/* Social */}
+            <div className="flex flex-col gap-4">
+              <h4 className="bold-18 text-[#3B2A1D]">Social</h4>
+              <div className="flex gap-4">
+  <Link
+    href="https://www.instagram.com/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Instagram"
+  >
+    <Image src="/instagram.svg" alt="Instagram" width={22} height={22} />
+  </Link>
+
+  <Link
+    href="https://twitter.com/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Twitter"
+  >
+    <Image src="/twitter.svg" alt="Twitter" width={22} height={22} />
+  </Link>
+</div>
+
+
+              <p className="regular-14 text-[#6B4F3A] mt-2">
+                Built by{" "}
+                <span className="text-[#3B2A1D] font-semibold">Hima Shaju</span>
+              </p>
             </div>
           </div>
         </div>
 
         <div className="border bg-gray-20" />
-        <p className="regular-14 w-full text-center text-gray-30">2023 Hilink | All rights reserved</p>
+
+        <p className="regular-14 w-full text-center text-[#6B4F3A]">
+          © {new Date().getFullYear()} MindCare. All rights reserved.
+        </p>
       </div>
     </footer>
-  )
-}
+  );
+};
 
-type FooterColumnProps = {
-  title: string;
-  children: React.ReactNode;
-}
-
-const FooterColumn = ({ title, children }: FooterColumnProps) => {
-  return (
-    <div className="flex flex-col gap-5">
-      <h4 className="bold-18 whitespace-nowrap">{title}</h4>
-      {children}
-    </div>
-  )
-}
-
-export default Footer
+export default Footer;
